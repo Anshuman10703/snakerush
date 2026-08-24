@@ -1,0 +1,112 @@
+:root{
+  --bg-primary-color :#0c0c0c;
+  --text-primary-color:#90e9d3;
+  --board-color:#c7d3d0;
+
+  /* Spacing Variables */
+  --space-xs:4px;
+  --space-sm:8px;
+  --space-md:16px;
+  --space-lg:24px;
+  --space-xl:32px;
+  --space-xxl:40px;
+  --space-xxxl:60px;
+}
+
+*{
+  margin:0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body,
+main{
+  height:100%;
+  width:100%;
+  background-color: var(--bg-primary-color);
+  color: var(--text-primary-color);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+}
+section{
+  padding: var(--space-xxxl);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: var(--space-xl);
+}
+section .infos{
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+.info{
+  border: 1px solid var(--text-primary-color);
+  padding: var(--space-sm) var(--space-sm);
+  border-radius: 10%;
+
+}
+ .board{
+  border: 1px solid var(--board-color);
+  border-radius: 10px;
+  flex-grow: 1;
+  display: grid;
+  grid-template-columns: repeat( auto-fill , minmax(50px , 1fr ));
+
+  grid-template-rows: repeat( auto-fill, minmax(50px , 1fr));
+
+}
+.block{
+  /* width: 40px;
+  height: 40px; */
+  border: 1px solid var(--board-color);
+  border-radius: 50%;
+  
+}
+.fill{
+  background-color: #f9f0e0;
+}
+.food{
+  background-color: #e3a86dcc;
+}
+.btn {
+  padding: var(--space-sm) var(--space-md);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+
+.modal{
+  color: #f9f0e0;
+  height: 100vh;
+  width: 100vw;
+  position: fixed;
+  top: 0;
+  background-color: #37312acc;
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.modal .start-game , 
+.modal .game-over
+{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+.modal .game-over
+{
+  display: none;
+}
+.snake-head {
+  background-color: #77c9b5e1;
+  border-radius: 45%;
+  transform: scale(0.9);
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.714);
+}
